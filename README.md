@@ -1,135 +1,201 @@
-# 🧠 Research Topic Classification using GCN
+# Research Paper Classification using Graph Convolutional Networks
 
-An end-to-end deep learning project that leverages **Graph Convolutional Networks (GCNs)** to classify research papers into different topics using the **Cora citation network**. The project integrates graph-based learning, PyTorch, ONNX model export, and efficient inference through ONNX Runtime and FastAPI.
+A deep learning project that uses Graph Convolutional Networks (GCNs) to classify research papers based on their content and citation relationships.
 
-🔗 **GitHub Repository:** [CORA-PROJECT](https://github.com/snape0931/CORA-PROJECT)
+The project uses the Cora citation network to train a GCN model with PyTorch, exports the trained model to ONNX, and uses ONNX Runtime for inference. A FastAPI backend connects the model to a web interface, allowing users to interact with the classification system.
 
-## ✨ Features
+## Features
 
-- 🕸️ **Graph-Based Learning:** Learns from research paper features and citation relationships.
-- 🧠 **GCN Model:** Implements Graph Convolutional Networks using PyTorch.
-- 📚 **Cora Dataset:** Classifies research papers into seven topic categories.
-- ⚡ **ONNX Export:** Converts the trained model into a portable ONNX format.
-- 🚀 **ONNX Runtime:** Supports efficient model inference.
-- 🌐 **FastAPI Backend:** Provides an API for generating predictions.
-- 💻 **Web Interface:** Offers an interface to interact with the model.
-- 🔬 **Jupyter Notebook:** Supports model development and experimentation.
+- **Graph-Based Classification** – Uses both paper features and citation relationships for prediction.
+- **GCN Implementation** – Builds and trains a Graph Convolutional Network using PyTorch.
+- **Cora Dataset** – Works with a benchmark citation network containing seven research categories.
+- **Model Export** – Converts the trained PyTorch model into ONNX format.
+- **ONNX Runtime** – Runs predictions using the exported model.
+- **FastAPI Backend** – Exposes model inference through API endpoints.
+- **Web Interface** – Provides a frontend for interacting with the classifier.
+- **Jupyter Notebook** – Includes the model development and experimentation workflow.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| PyTorch | GCN model development and training |
-| Cora Dataset | Citation network for classification |
-| ONNX | Model export and interoperability |
+| PyTorch | GCN implementation and training |
+| Cora Dataset | Research paper citation network |
+| ONNX | Model export |
 | ONNX Runtime | Model inference |
 | FastAPI | Backend API |
-| Jupyter Notebook | Model development and experimentation |
+| Jupyter Notebook | Model experimentation |
 | HTML, CSS, JavaScript | Web interface |
 
-## 📊 Dataset
+## Dataset
 
-The project uses the **Cora citation network**, a benchmark dataset for graph-based machine learning.
+The project uses the **Cora citation network**, a commonly used benchmark dataset for graph-based machine learning.
 
-- 🔵 **Nodes:** Research papers
-- 🔗 **Edges:** Citation relationships between papers
-- 🧩 **Node Features:** Numerical representations of research papers
-- 🎯 **Objective:** Predict the research topic of a paper using its features and citation network.
+The dataset represents research papers as nodes and their citation relationships as edges.
 
-## 🏷️ Classification Categories
+| Component | Description |
+|---|---|
+| Nodes | Research papers |
+| Edges | Citation relationships |
+| Node Features | Numerical representations of papers |
+| Labels | Research topic categories |
+| Objective | Predict a paper's research topic using its features and graph connections |
 
-The model classifies research papers into seven categories:
+### Classification Categories
 
-1. 📖 Case-Based
-2. 🧬 Genetic Algorithms
-3. 🧠 Neural Networks
-4. 📈 Probabilistic Methods
-5. 🎮 Reinforcement Learning
-6. 🌳 Rule Learning
-7. 📐 Theory
+The model predicts one of seven research topics:
 
-## 🔄 Project Workflow
+1. Case-Based
+2. Genetic Algorithms
+3. Neural Networks
+4. Probabilistic Methods
+5. Reinforcement Learning
+6. Rule Learning
+7. Theory
 
-1. 📥 Load and preprocess the Cora citation dataset.
-2. 🕸️ Represent research papers and their citation relationships as a graph.
-3. 🧠 Train the Graph Convolutional Network using PyTorch.
-4. 📦 Export the trained model to ONNX format.
-5. ⚡ Load the exported model using ONNX Runtime.
-6. 🎯 Generate research topic predictions.
-7. 🌐 Integrate model inference with the FastAPI backend and web interface.
-8. ☁️ Deploy the application for online access.
+## System Architecture
 
-## 📂 Project Structure
+The application separates model development, model deployment, and inference. PyTorch is used to train the GCN, while ONNX Runtime handles predictions in the deployed application.
+
+```mermaid
+flowchart TB
+    U["User"] --> UI["Web Interface"]
+    UI --> API["FastAPI Backend"]
+
+    API --> OR["ONNX Runtime"]
+    OR --> MODEL["Exported GCN Model"]
+    MODEL --> P["Topic Prediction"]
+
+    P --> API
+    API --> UI
+
+    NB["Jupyter Notebook"] --> PT["PyTorch GCN"]
+    PT --> TRAIN["Trained Model"]
+    TRAIN --> EXPORT["ONNX Export"]
+    EXPORT --> MODEL
+```
+
+## Model Training Pipeline
+
+The GCN learns from both the feature vectors of research papers and the relationships between papers in the citation network.
+
+```mermaid
+flowchart TD
+    A["Cora Dataset"] --> B["Data Loading"]
+    B --> C["Preprocessing"]
+
+    C --> D["Node Features"]
+    C --> E["Citation Graph"]
+
+    D --> F["Graph Convolutional Network"]
+    E --> F
+
+    F --> G["Model Training"]
+    G --> H["Validation and Evaluation"]
+    H --> I["Trained GCN Model"]
+    I --> J["Export to ONNX"]
+    J --> K["simple_gcn_cora.onnx"]
+```
+
+## Model Inference Pipeline
+
+After training and exporting the model, the application uses ONNX Runtime to perform predictions through the FastAPI backend.
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B["Web Interface"]
+    B --> C["FastAPI Endpoint"]
+
+    C --> D["Prepare Input Features"]
+    D --> E["ONNX Runtime"]
+
+    E --> F["Load Exported GCN"]
+    F --> G["Generate Predictions"]
+
+    G --> H["Map Prediction to Topic"]
+    H --> I["Return API Response"]
+    I --> B
+    B --> J["Display Predicted Research Topic"]
+```
+
+## How It Works
+
+1. **Dataset Preparation:** Load the Cora dataset and prepare paper features, labels, and citation relationships.
+2. **Graph Construction:** Represent papers as nodes and citations as edges.
+3. **Model Training:** Train a Graph Convolutional Network using PyTorch.
+4. **Model Evaluation:** Evaluate the trained model on the classification task.
+5. **Model Export:** Export the trained GCN to ONNX format.
+6. **Inference:** Load the exported model using ONNX Runtime.
+7. **API Integration:** Use FastAPI to expose the prediction functionality.
+8. **Frontend Integration:** Display classification results through the web interface.
+
+## Project Structure
 
 ```text
 CORA-PROJECT/
-├── static/                     # Frontend assets
-├── anaconda_projects/db/       # Project data directory
-├── .ipynb_checkpoints/         # Jupyter notebook checkpoints
-├── gcn_1.ipynb                 # Model development notebook
-├── main.py                     # FastAPI application
-├── cora_data.npz               # Dataset file
-├── simple_gcn_cora.onnx        # Exported GCN model
-├── simple_gcn_cora.onnx.data   # ONNX model data
-├── requirements.txt            # Python dependencies
-└── README.md                   # Project documentation
+│
+├── static/
+│   └── Frontend assets
+│
+├── anaconda_projects/
+│   └── db/
+│
+├── .ipynb_checkpoints/
+│
+├── gcn_1.ipynb              # GCN development and training
+├── main.py                  # FastAPI application
+├── cora_data.npz            # Cora dataset
+├── simple_gcn_cora.onnx     # Exported GCN model
+├── simple_gcn_cora.onnx.data
+├── requirements.txt         # Python dependencies
+└── README.md
 ```
 
-## 🚀 Deployment
+## Deployment
 
-The application was deployed on **Render**. However, performance was significantly affected by the resource and bandwidth limitations of Render's free tier.
+The application was deployed using **Render**.
 
-You can run the project locally to access the web interface and test the API without relying on the public deployment.
+The free-tier resource and bandwidth limitations affected the application's performance, particularly during inference. Running the project locally provides an alternative for testing the web interface and API without depending on the hosted deployment.
 
-## 💻 Run Locally
+## Run Locally
 
-Follow these steps to run the project on your machine.
+### Prerequisites
 
-### 📋 Prerequisites
-
-- Python 3.10 or a compatible version
+- Python 3.10 or compatible version
 - Git
 - pip
 
-### 1️⃣ Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/snape0931/CORA-PROJECT.git
 cd CORA-PROJECT
 ```
 
-### 2️⃣ Create a Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-**Windows**
+Activate it on Windows:
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
-**macOS/Linux**
+On macOS/Linux:
 
 ```bash
 source venv/bin/activate
 ```
 
-### 3️⃣ Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Start the FastAPI Server
-
-```bash
-python -m uvicorn main:app --reload
-```
-
-## 👩‍💻 Author
-
-**Saumya Srivastava**
+### 4. Start the FastAPI Server
